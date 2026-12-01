@@ -11,17 +11,17 @@ Set-Acl -LiteralPath $signingDirectory -AclObject $acl
 $random = New-Object byte[] 36
 [Security.Cryptography.RandomNumberGenerator]::Fill($random)
 $secret = [Convert]::ToBase64String($random)
-$keyFile = Join-Path $signingDirectory 'archiman-release.jks'
-$env:ARCHIMAN_NEW_SIGNING_SECRET = $secret
+$keyFile = Join-Path $signingDirectory 'aorms-release.jks'
+$env:AORMS_MOBILE_NEW_SIGNING_SECRET = $secret
 try {
     $keytool = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin\keytool.exe' } else { 'keytool.exe' }
-    & $keytool -genkeypair -keystore $keyFile -storetype JKS -alias archiman-production -keyalg RSA -keysize 3072 -sigalg SHA256withRSA -validity 10000 -dname 'CN=ArchiMan Production, OU=Local owner release' -storepass:env ARCHIMAN_NEW_SIGNING_SECRET -keypass:env ARCHIMAN_NEW_SIGNING_SECRET
+    & $keytool -genkeypair -keystore $keyFile -storetype JKS -alias aorms-production -keyalg RSA -keysize 3072 -sigalg SHA256withRSA -validity 10000 -dname 'CN=AORMS-Mobile Production, OU=Local owner release' -storepass:env AORMS_MOBILE_NEW_SIGNING_SECRET -keypass:env AORMS_MOBILE_NEW_SIGNING_SECRET
     if ($LASTEXITCODE -ne 0) { throw 'Key generation failed. Do not reuse this directory; inspect it before retrying.' }
     $normalized = $keyFile.Replace('\','/')
-    [IO.File]::WriteAllText((Join-Path $signingDirectory 'release.properties'), "storeFile=$normalized`nstorePassword=$secret`nkeyAlias=archiman-production`nkeyPassword=$secret`n")
+    [IO.File]::WriteAllText((Join-Path $signingDirectory 'release.properties'), "storeFile=$normalized`nstorePassword=$secret`nkeyAlias=aorms-production`nkeyPassword=$secret`n")
     Write-Output "Production signing identity created in $signingDirectory. Back up this private directory offline. Passwords were not printed."
 } finally {
-    Remove-Item Env:\ARCHIMAN_NEW_SIGNING_SECRET
+    Remove-Item Env:\AORMS_MOBILE_NEW_SIGNING_SECRET
     [Array]::Clear($random,0,$random.Length)
     $secret = $null
 }

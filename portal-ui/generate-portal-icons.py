@@ -61,11 +61,11 @@ for alias, file in needed.items():
     body = "".join(parts).replace("\\", "\\\\").replace('"', '\\"')
     entries.append(f'        "{alias}" to "{body}",')
 
-out = root.parent / "app/src/main/java/com/holagundi/archiman/portal/CarbonPortalIcons.kt"
+out = root.parent / "app/src/main/java/com/holagundi/aorms/mobile/portal/CarbonPortalIcons.kt"
 out.write_text(
     "\n".join(
         [
-            "package com.holagundi.archiman.portal",
+            "package com.holagundi.aorms.mobile.portal",
             "",
             "/** Inline Carbon Icons (Apache-2.0) for the Wi-Fi portal shell. Generated from @carbon/icons. */",
             "object CarbonPortalIcons {",

@@ -95,7 +95,7 @@ rows and editor disappeared and the screen reported reconnection. Restarting
 the API and restoring its link reloaded live server data automatically. No
 offline copy was displayed.
 
-The isolated API Dev package is com.holagundi.archiman.apidev. The installed
+The isolated API Dev package is com.holagundi.aorms.mobile.apidev. The installed
 normal practice app was not replaced. Public HTTPS hosting, release installation,
 production rollout and large-scale live-connection load have not been verified.
 

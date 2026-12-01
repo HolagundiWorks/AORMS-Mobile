@@ -11,7 +11,7 @@ Source review and template version: 5 November 2026; `COA-ADAPTED-2026-11-05-v1`
 
 The portal distinguishes assigned services, stage payments, client inputs and site supervision. Its stage percentages are cumulative. Architecture separates approval submission and approval milestones; the interior and landscape schedules combine that stage. The scale varies by service/project category and also addresses retainers and ancillary charges.
 
-ArchiMan supplies adapted drafting aids, not an official CoA form or a finding that an entered fee complies with the published scale. No market rate, tax rate, retainer or square-foot tariff is silently prescribed. Older tax terminology on the reference pages is not copied into a fixed tax calculation. Project-specific commercial and legal particulars must be reviewed before signing.
+AORMS-Mobile supplies adapted drafting aids, not an official CoA form or a finding that an entered fee complies with the published scale. No market rate, tax rate, retainer or square-foot tariff is silently prescribed. Older tax terminology on the reference pages is not copied into a fixed tax calculation. Project-specific commercial and legal particulars must be reviewed before signing.
 
 ## In the app
 

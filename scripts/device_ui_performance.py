@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 parser = argparse.ArgumentParser()
 parser.add_argument("--adb", default="adb")
 args = parser.parse_args()
-package = "com.holagundi.archiman"
+package = "com.holagundi.aorms.mobile"
 directory = pathlib.Path("app/build/audit")
 directory.mkdir(parents=True, exist_ok=True)
 
@@ -23,9 +23,9 @@ def shell(*command):
 
 def screen():
     for attempt in range(3):
-        output = shell("uiautomator", "dump", "/sdcard/archiman-audit.xml")
+        output = shell("uiautomator", "dump", "/sdcard/aorms-audit.xml")
         if "dumped to:" in output:
-            root = ET.fromstring(shell("cat", "/sdcard/archiman-audit.xml"))
+            root = ET.fromstring(shell("cat", "/sdcard/aorms-audit.xml"))
             assert any(node.get("package") == package for node in root.iter("node"))
             return root
         time.sleep(0.5)
@@ -80,4 +80,4 @@ janky = re.search(r"Janky frames:\s*(\d+) \(([\d.]+)%\)", raw)
 result = {"totalRenderedFrames": int(rendered[1]) if rendered else None, "jankyFrames": int(janky[1]) if janky else None, "jankyPercent": float(janky[2]) if janky else None, "recentFrameSamples": len(frames), "recentMedianMs": round(statistics.median(frames), 2), "recentP95Ms": percentile(.95) if len(frames) >= 30 else None, "recentP99Ms": percentile(.99) if len(frames) >= 30 else None, "recentOver700Ms": sum(x > 700 for x in frames), "systemSummary": [line.strip() for line in raw.splitlines() if re.search(r"Total frames rendered|Janky frames|percentile|Missed Vsync", line)]}
 (directory / "ui-performance.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
 print(json.dumps(result, indent=2))
-shell("rm", "/sdcard/archiman-audit.xml")
+shell("rm", "/sdcard/aorms-audit.xml")

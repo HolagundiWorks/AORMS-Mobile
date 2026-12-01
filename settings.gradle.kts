@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ArchiMan"
+rootProject.name = "AORMS-Mobile"
 include(":app")

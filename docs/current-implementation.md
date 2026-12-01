@@ -1,8 +1,7 @@
 # AORMS-Mobile: current implementation
 
-Updated 2026-11-16; renamed 2026-12-01. Product name: AORMS-Mobile (formerly MynaHub Mobile); repository
-`AORMS-Mobile` (formerly ArchiMan); package compatibility name: ArchiMan. The release ID remains com.holagundi.archiman and API Dev installs
-as com.holagundi.archiman.apidev.
+Updated 2026-12-01. Product name: AORMS-Mobile; repository `AORMS-Mobile`. The release ID is com.holagundi.aorms.mobile and API Dev installs
+as com.holagundi.aorms.mobile.apidev.
 
 ## Implemented company API flow
 
@@ -42,7 +41,6 @@ intermediates, old screenshots and temporary logs can be removed after validatio
 Never clean the installed app's records, signing material, local.properties or
 SDK/dependency installations as part of build-output cleanup.
 
-See [maintenance and cleanup record](maintenance-2026-11-16.md) for the cleanup scope and validation.
 
 Live client contact reads are implemented with opt-in pagination and assigned-project visibility. Client creation/editing, confirmed deletion and project/client link management are implemented online. Company contact data stays in memory only.
 

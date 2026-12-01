@@ -1,14 +1,14 @@
 # Third-party notices
 
-ArchiMan itself is MIT-licensed (see `LICENSE` and `NOTICE`). This file lists
+AORMS-Mobile itself is MIT-licensed (see `LICENSE` and `NOTICE`). This file lists
 third-party software redistributed with or used to build the application.
 
 Unless noted otherwise, each component is used under its own license terms.
-Apache-2.0 and MIT dependencies are compatible with distributing ArchiMan under MIT.
+Apache-2.0 and MIT dependencies are compatible with distributing AORMS-Mobile under MIT.
 
 ## Carbon Icons
 
-ArchiMan uses icon geometry from Carbon Design System's `@carbon/icons-react`
+AORMS-Mobile uses icon geometry from Carbon Design System's `@carbon/icons-react`
 version 11.87.0 in both the Android application and its phone-hosted web
 portal.
 

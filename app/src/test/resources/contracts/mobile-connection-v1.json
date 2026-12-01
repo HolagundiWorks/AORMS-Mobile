@@ -1,5 +1,6 @@
 {
   "service": "myna-api",
+  "product": "aorms-server",
   "apiVersion": 1,
   "minimumVersionCode": 8,
   "authBasePath": "/api/auth",

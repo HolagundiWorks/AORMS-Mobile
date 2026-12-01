@@ -1,6 +1,6 @@
-# AORMS-Mobile (formerly MynaHub Mobile): implementation and migration status
+# AORMS-Mobile: implementation and migration status
 
-Updated 2026-11-16. Company data uses the live Myna API. Mobile has no local
+Updated 2026-11-16. Company data uses the live AORMS Server. Mobile has no local
 backup/restore, offline company snapshot, saved draft or persistent write queue.
 Only the encrypted login credential and public connection settings are retained.
 

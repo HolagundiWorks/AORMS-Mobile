@@ -14,23 +14,24 @@ val releaseSecrets = Properties().apply {
     val file = rootProject.file(".signing/release.properties")
     if (file.isFile) file.inputStream().use(::load)
 }
-fun releaseSecret(name: String): String? = providers.environmentVariable("ARCHIMAN_" + name.uppercase()).orNull
+fun releaseSecret(name: String): String? = providers.environmentVariable("AORMS_MOBILE_" + name.uppercase()).orNull
     ?: releaseSecrets.getProperty(name)
 val releaseKeys = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
 val hasReleaseSigning = releaseKeys.all { !releaseSecret(it).isNullOrBlank() }
-require(releaseKeys.none { !releaseSecret(it).isNullOrBlank() } || hasReleaseSigning) { "Incomplete release signing configuration; provide all four ARCHIMAN signing values or .signing/release.properties." }
+require(releaseKeys.none { !releaseSecret(it).isNullOrBlank() } || hasReleaseSigning) { "Incomplete release signing configuration; provide all four AORMS_MOBILE signing values or .signing/release.properties." }
 
 android {
-    namespace = "com.holagundi.archiman"
+    namespace = "com.holagundi.aorms.mobile"
     compileSdk = 35
 
     defaultConfig {
+        // Kept from earlier releases so installed apps keep updating (D-3; listed in AORMS-Hub docs/LEGACY-NAMES.md).
         applicationId = "com.holagundi.archiman"
         minSdk = 26
         targetSdk = 35
         versionCode = 8
         versionName = "1.2.0"
-        testInstrumentationRunner = "com.holagundi.archiman.BackupDeviceChecks"
+        testInstrumentationRunner = "com.holagundi.aorms.mobile.BackupDeviceChecks"
     }
 
     signingConfigs {

@@ -1,10 +1,7 @@
 # AORMS-Mobile
 
-> **AORMS Suite (2026-12-01).** This app, **MynaHub Mobile** until today, is now **AORMS-Mobile**, the Android app of the AORMS Suite
-> (repository `HolagundiWorks/AORMS-Mobile`, formerly `ArchiMan`). Its company API is now **AORMS Server**, in `HolagundiWorks/AORMS-Hub`
-> (`apps/server`). User-visible text uses the new name; identifiers keep their old values on purpose: the application ID
-> `com.holagundi.archiman`, the Kotlin package, the database name and the wire value `service: "myna-api"`. Suite plan:
-> `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
+The Android app of the **AORMS Suite** (`HolagundiWorks/AORMS-Mobile`). It talks to **AORMS Server** (`apps/server` in
+`HolagundiWorks/AORMS-Hub`); suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`. Application ID `com.holagundi.aorms.mobile`.
 
 **AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for architects. Company records use the live company API. Older practice modules still use local records until migrated; existing records are preserved. Local backup/restore is removed.
 
@@ -17,8 +14,8 @@ are not stored on the phone; only the encrypted login credential is retained.
 Local backup/restore and the legacy manual-sync entry point are removed.
 See [live company sync](docs/live-company-sync.md). Older practice modules remain
 separate local records until their API migration; existing records are preserved.
-Debug builds install separately as `com.holagundi.archiman.apidev` (API Dev);
-the release application ID is unchanged.
+Debug builds install separately as `com.holagundi.aorms.mobile.apidev` (API Dev);
+the release application ID is `com.holagundi.aorms.mobile`.
 
 ## Stack
 
@@ -29,11 +26,11 @@ the release application ID is unchanged.
 | Architecture | Hilt, Coroutines, Navigation Compose |
 | Storage | Company API data in memory only; Room schema 32 for separate legacy practice records |
 | Portal assets | Bundled Carbon web components under `app/src/main/assets/carbon/` (built from `portal-ui/`) |
-| Application ID | `com.holagundi.archiman` |
+| Application ID | `com.holagundi.aorms.mobile` |
 | SDK | minSdk 26, targetSdk / compileSdk 35 |
 | Version | 1.2.0 (versionCode 8) |
 
-Primary code lives in `app/src/main/java/com/holagundi/archiman/` (`ui/`, `data/`, `domain/`, `portal/`).
+Primary code lives in `app/src/main/java/com/holagundi/aorms/mobile/` (`ui/`, `data/`, `domain/`, `portal/`).
 
 ## Run
 
@@ -48,7 +45,7 @@ Or open the `app` module in Android Studio and run on a device or emulator.
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.holagundi.archiman.apidev/com.holagundi.archiman.MainActivity
+adb shell am start -n com.holagundi.aorms.mobile.apidev/com.holagundi.aorms.mobile.MainActivity
 ```
 
 ## Product surface
@@ -100,9 +97,9 @@ and Wi-Fi portal. Existing practice data and previously created files are preser
 gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell am instrument -w -e suite companyApi com.holagundi.archiman.apidev.test/com.holagundi.archiman.BackupDeviceChecks
-adb shell am instrument -w -e suite screenWalk com.holagundi.archiman.apidev.test/com.holagundi.archiman.BackupDeviceChecks
-adb shell am instrument -w -e suite inputPrompts com.holagundi.archiman.apidev.test/com.holagundi.archiman.BackupDeviceChecks
+adb shell am instrument -w -e suite companyApi com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite screenWalk com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite inputPrompts com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
 ```
 
 Device checks (`BackupDeviceChecks`) use an isolated database and do not restore over the user’s practice. Pass `-e suite screenWalk` to drive every practice and project destination in the installed UI, or `-e suite inputPrompts` to validate every create/edit prompt (demo company recommended).
@@ -118,19 +115,15 @@ npm test --prefix portal-ui
 ## Security notes
 
 - Portal is HTTPS-only (TLS 1.2/1.3). Match the browser certificate fingerprint with **Practice → Wi‑Fi portal** before trusting it.
-- **Protect document files** can wrap PDF/Excel/CSV as `.archimansecure` containers.
-- Production signing uses ignored `.signing/release.properties` or `ARCHIMAN_STOREFILE` / `ARCHIMAN_STOREPASSWORD` / `ARCHIMAN_KEYALIAS` / `ARCHIMAN_KEYPASSWORD`. See `scripts/New-ReleaseSigning.ps1`. Never commit signing material.
+- **Protect document files** can wrap PDF/Excel/CSV as `.aormssecure` containers.
+- Production signing uses ignored `.signing/release.properties` or `AORMS_MOBILE_STOREFILE` / `AORMS_MOBILE_STOREPASSWORD` / `AORMS_MOBILE_KEYALIAS` / `AORMS_MOBILE_KEYPASSWORD`. See `scripts/New-ReleaseSigning.ps1`. Never commit signing material.
 
 ## Docs
 
 - [Carbon colour system](docs/ux/carbon-colour-system.md)
-- [Carbon components](docs/ux/carbon-components.md)
-- [UX principles audit](docs/ux/ux-principles-audit-2026-11-06.md)
-- [UX remediation](docs/ux/ux-remediation-2026-11-06.md)
 - [Measurement capture 1.2.0](docs/ux/measurement-capture-1.2.0.md)
 - [Project schedules & letterhead](docs/ux/project-schedules-letterhead-and-measurements.md)
 - [Security file format](docs/security-file-format.md)
-- [Production readiness](docs/qa/production-readiness-2026-11-06.md)
 
 ## License
 

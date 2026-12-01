@@ -10,7 +10,7 @@ mapping = json.loads((root / "icon-map.json").read_text())
 package = root / "node_modules/@carbon/icons"
 version = json.loads((package / "package.json").read_text())["version"]
 lines = [f"// Generated from @carbon/icons {version}. Copyright IBM Corp. Apache-2.0.",
-    "package com.holagundi.archiman.ui.theme", "", "import androidx.compose.ui.graphics.Color",
+    "package com.holagundi.aorms.mobile.ui.theme", "", "import androidx.compose.ui.graphics.Color",
     "import androidx.compose.ui.graphics.SolidColor", "import androidx.compose.ui.graphics.PathFillType",
     "import androidx.compose.ui.graphics.vector.ImageVector", "import androidx.compose.ui.graphics.vector.PathParser",
     "import androidx.compose.ui.unit.dp", "", "object CarbonIcons {"]
@@ -38,7 +38,7 @@ for alias, name in mapping.items():
         lines.append(f'            addPath(pathData=PathParser().parsePathString({json.dumps(path)}).toNodes(), fill=SolidColor(Color.Black), pathFillType=PathFillType.{fill}, fillAlpha={alpha}f)')
     lines.extend(["        }.build()", "    }"])
 lines.append("}")
-(repo / "app/src/main/java/com/holagundi/archiman/ui/theme/CarbonIcons.kt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+(repo / "app/src/main/java/com/holagundi/aorms/mobile/ui/theme/CarbonIcons.kt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 license_dir = repo / "third_party/carbon-icons"
 license_dir.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(package / "LICENSE", license_dir / "LICENSE")
