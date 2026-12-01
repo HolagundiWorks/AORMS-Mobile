@@ -1,10 +1,16 @@
-# MynaHub Mobile
+# AORMS-Mobile
 
-**MynaHub Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for architects. Company records use the live company API. Older practice modules still use local records until migrated; existing records are preserved. Local backup/restore is removed.
+> **AORMS Suite (2026-12-01).** This app, **MynaHub Mobile** until today, is now **AORMS-Mobile**, the Android app of the AORMS Suite
+> (repository `HolagundiWorks/AORMS-Mobile`, formerly `ArchiMan`). Its company API is now **AORMS Server**, in `HolagundiWorks/AORMS-Hub`
+> (`apps/server`). User-visible text uses the new name; identifiers keep their old values on purpose: the application ID
+> `com.holagundi.archiman`, the Kotlin package, the database name and the wire value `service: "myna-api"`. Suite plan:
+> `HolagundiWorks/AORMS-Hub`, `docs/README.md`.
+
+**AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for architects. Company records use the live company API. Older practice modules still use local records until migrated; existing records are preserved. Local backup/restore is removed.
 
 There is no React / web product app in this repository. The only JavaScript package is `portal-ui/`, which builds static Carbon assets for the optional local HTTPS Wi‑Fi portal.
 
-MynaHub Mobile's **Practice > Live company sync** connects to the company API,
+AORMS-Mobile's **Practice > Live company sync** connects to the company API (AORMS Server),
 with sign-in/invitations, MFA, permissions, live project pages and selected-project tasks. Authorized
 edits save online with version-conflict review. Company snapshots and drafts
 are not stored on the phone; only the encrypted login credential is retained.

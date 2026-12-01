@@ -96,7 +96,7 @@ object CarbonPortal {
         }.orEmpty()
         val extra = if (workspace) """<link rel="stylesheet" href="/workspace.css"><script src="/workspace.js" defer></script>""" else ""
         val accent = brand.safeAccent
-        val titleBrand = if (practice == "Practice") "MynaHub" else practice
+        val titleBrand = if (practice == "Practice") "AORMS" else practice
         return """
             <!DOCTYPE html>
             <html lang="en">
@@ -113,9 +113,9 @@ object CarbonPortal {
             </head>
             <body class="portal-body${if (audience == Audience.SIGNED_OUT) " portal-body--auth" else " portal-body--app"}" data-practice="${PortalHttp.escape(practice)}">
               <a class="carbon-skip" href="#content">Skip to content</a>
-              <header class="cds--header" aria-label="${PortalHttp.escape(practice)} · MynaHub">
+              <header class="cds--header" aria-label="${PortalHttp.escape(practice)} · AORMS">
                 $menuToggle
-                <a class="cds--header__name" href="$home" title="${PortalHttp.escape(practice)}">$brandMark<span class="cds--header__name--prefix">MynaHub</span><span class="portal-brand-product">${PortalHttp.escape(practice)}</span></a>
+                <a class="cds--header__name" href="$home" title="${PortalHttp.escape(practice)}">$brandMark<span class="cds--header__name--prefix">AORMS</span><span class="portal-brand-product">${PortalHttp.escape(practice)}</span></a>
                 <nav class="cds--header__nav" aria-label="Portal"><ul class="cds--header__menu-bar">$headerLinks</ul></nav>
                 $chrome
               </header>

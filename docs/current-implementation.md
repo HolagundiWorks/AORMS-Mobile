@@ -1,7 +1,7 @@
-# MynaHub Mobile: current implementation
+# AORMS-Mobile: current implementation
 
-Updated 2026-11-16. Product name: MynaHub Mobile; repository/package compatibility
-name: ArchiMan. The release ID remains com.holagundi.archiman and API Dev installs
+Updated 2026-11-16; renamed 2026-12-01. Product name: AORMS-Mobile (formerly MynaHub Mobile); repository
+`AORMS-Mobile` (formerly ArchiMan); package compatibility name: ArchiMan. The release ID remains com.holagundi.archiman and API Dev installs
 as com.holagundi.archiman.apidev.
 
 ## Implemented company API flow

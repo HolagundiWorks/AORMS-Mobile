@@ -19,7 +19,7 @@ object PortalPages {
         val admin = users.firstOrNull { it.isActive && it.role == "Admin" }
         if (admin == null) return message("Company connection required", "Open Mobile and connect to the company API. Local backup and restore are not available.")
         val notice = error?.let { """<p class="notice" role="alert">${PortalHttp.escape(it)}</p>""" }.orEmpty()
-        val title = brand.displayName.ifBlank { practiceName.ifBlank { "MynaHub" } }
+        val title = brand.displayName.ifBlank { practiceName.ifBlank { "AORMS" } }
         val lead = "Enter the access code shown on the phone. This computer connects only while the portal is on."
         val hiddenUser = """<input type="hidden" name="user" value="${admin.id}">"""
         val action = "Open portal"

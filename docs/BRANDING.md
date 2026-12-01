@@ -1,4 +1,8 @@
-# MynaHub and MynaHub Mobile brand guide
+# AORMS-Mobile brand guide (formerly MynaHub Mobile)
+
+> **AORMS Suite (2026-12-01).** Names changed: MynaHub Mobile → **AORMS-Mobile**, Myna API → **AORMS Server**, Myna → **AORMS Suite**;
+> the web hub is **AORMS-Hub** and the MynaHub Windows app is frozen. Colours follow AORMS-UI (`HolagundiWorks/AORMS-UI`, `design-tokens/`):
+> ink and white for structure, Radiant Orange for activity only. The rest of this guide is the Myna-era guide; where it differs, this note wins.
 
 Updated 2026-11-16. This guide records the shared identity and platform differences.
 MynaHub's suite artwork is maintained in the sibling MynaUI repository. Historical
@@ -8,11 +12,11 @@ suite naming and app boundaries are documented in MynaHub's docs/SUITE.md.
 
 | Surface | Name |
 |---|---|
-| Windows office/company application | MynaHub |
-| Android companion | MynaHub Mobile |
-| Isolated Android debug build | MynaHub Mobile API Dev |
-| Company-owned backend | Myna API |
-| Product family | Myna |
+| Web office application | AORMS-Hub (the Windows MynaHub app is frozen) |
+| Android app | AORMS-Mobile |
+| Isolated Android debug build | AORMS-Mobile API Dev |
+| Company-owned backend | AORMS Server |
+| Product family | AORMS Suite |
 
 Use these spellings in UI and current documentation. ArchiMan, O-Studio,
 OSAS, Adms and com.holagundi.archiman remain compatibility identifiers where

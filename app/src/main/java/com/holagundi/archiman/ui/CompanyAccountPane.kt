@@ -671,7 +671,7 @@ fun CloudSyncPane(viewModel: CompanyAccountViewModel = hiltViewModel()) {
     LaunchedEffect(state.address) { if (state.address.isNotBlank()) address = state.address }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(CarbonSpacing.screenPadding), verticalArrangement = CarbonSpacing.stackArrangement) {
         Text("Company connection", style = MaterialTheme.typography.titleLarge)
-        Text("Connect to your company's Myna API for live project updates. Company data requires a connection.")
+        Text("Connect to your company's AORMS Server for live project updates. Company data requires a connection.")
         Text(state.liveStatus)
         OutlinedTextField(address, { address = it }, Modifier.fillMaxWidth(), label = { Text("Company API address") }, singleLine = true,
             enabled = !state.busy && !state.hasCredential && !state.pendingMfa, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
