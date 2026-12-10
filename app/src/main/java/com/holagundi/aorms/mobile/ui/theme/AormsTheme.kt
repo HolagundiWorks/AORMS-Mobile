@@ -1,5 +1,7 @@
 package com.holagundi.aorms.mobile.ui.theme
 
+// Generated AORMS-UI Compose snapshot: 443e68129f9e313065057254e38d41cb380e7631.
+import aorms.ui.tokens.AormsTokens
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
@@ -38,20 +40,20 @@ import androidx.compose.ui.unit.dp
 internal val AormsLight = lightColorScheme(
     primary = Color(0xFFB83E16), onPrimary = Color.White,
     primaryContainer = Color(0xFFF8E8E0), onPrimaryContainer = Color(0xFF6E2008),
-    secondary = Color(0xFF393939), onSecondary = Color.White,
+    secondary = AormsTokens.light.inkHover, onSecondary = Color.White,
     secondaryContainer = Color(0xFFE0E0E0), onSecondaryContainer = Color(0xFF161616),
     tertiary = Color(0xFF8E6A00), onTertiary = Color.White,
     tertiaryContainer = Color(0xFFFCF4D6), onTertiaryContainer = Color(0xFF161616),
-    error = Color(0xFFDA1E28), onError = Color.White,
+    error = AormsTokens.light.error, onError = Color.White,
     errorContainer = Color(0xFFFFF1F1), onErrorContainer = Color(0xFFA2191F),
-    background = Color(0xFFF4F4F4), onBackground = Color(0xFF161616),
-    surface = Color(0xFFF4F4F4), onSurface = Color(0xFF161616),
+    background = AormsTokens.light.layer01, onBackground = AormsTokens.light.textPrimary,
+    surface = AormsTokens.light.layer01, onSurface = AormsTokens.light.textPrimary,
     surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
-    surfaceContainer = Color(0xFFF4F4F4), surfaceContainerHigh = Color(0xFFE0E0E0),
-    surfaceContainerHighest = Color(0xFFC6C6C6),
+    surfaceContainer = AormsTokens.light.layer01, surfaceContainerHigh = Color(0xFFE0E0E0),
+    surfaceContainerHighest = AormsTokens.light.rule,
     surfaceBright = Color.White, surfaceDim = Color(0xFFE0E0E0),
-    surfaceVariant = Color(0xFFE0E0E0), onSurfaceVariant = Color(0xFF525252),
-    outline = Color(0xFF8D8D8D), outlineVariant = Color(0xFFC6C6C6),
+    surfaceVariant = Color(0xFFE0E0E0), onSurfaceVariant = AormsTokens.light.textSecondary,
+    outline = AormsTokens.light.ruleStrong, outlineVariant = AormsTokens.light.rule,
     inverseSurface = Color(0xFF393939), inverseOnSurface = Color(0xFFF4F4F4),
     inversePrimary = Color(0xFF78A9FF), surfaceTint = Color.Transparent,
     scrim = Color.Black,
@@ -61,31 +63,31 @@ internal val AormsDark = darkColorScheme(
     // The lighter accent keeps text and selected icons legible on Gray 100.
     primary = Color(0xFFE0703A), onPrimary = Color(0xFF0B1020),
     primaryContainer = Color(0xFF3A2218), onPrimaryContainer = Color(0xFFFFDBCB),
-    secondary = Color(0xFFC6C6C6), onSecondary = Color(0xFF161616),
+    secondary = AormsTokens.dark.textSecondary, onSecondary = Color(0xFF161616),
     secondaryContainer = Color(0xFF393939), onSecondaryContainer = Color(0xFFF4F4F4),
-    tertiary = Color(0xFFF1C21B), onTertiary = Color(0xFF161616),
+    tertiary = AormsTokens.dark.warning, onTertiary = Color(0xFF161616),
     tertiaryContainer = Color(0xFF302400), onTertiaryContainer = Color(0xFFF1C21B),
     error = Color(0xFFFF8389), onError = Color(0xFF520408),
     errorContainer = Color(0xFF520408), onErrorContainer = Color(0xFFFFB3B8),
-    background = Color(0xFF161616), onBackground = Color(0xFFF4F4F4),
-    surface = Color(0xFF161616), onSurface = Color(0xFFF4F4F4),
-    surfaceContainerLowest = Color(0xFF262626), surfaceContainerLow = Color(0xFF262626),
-    surfaceContainer = Color(0xFF393939), surfaceContainerHigh = Color(0xFF393939),
-    surfaceContainerHighest = Color(0xFF525252),
-    surfaceBright = Color(0xFF393939), surfaceDim = Color(0xFF161616),
-    surfaceVariant = Color(0xFF393939), onSurfaceVariant = Color(0xFFC6C6C6),
-    outline = Color(0xFF8D8D8D), outlineVariant = Color(0xFF525252),
-    inverseSurface = Color(0xFFF4F4F4), inverseOnSurface = Color(0xFF161616),
+    background = AormsTokens.dark.background, onBackground = AormsTokens.dark.textPrimary,
+    surface = AormsTokens.dark.background, onSurface = AormsTokens.dark.textPrimary,
+    surfaceContainerLowest = AormsTokens.dark.layer01, surfaceContainerLow = AormsTokens.dark.layer01,
+    surfaceContainer = AormsTokens.dark.layer02, surfaceContainerHigh = AormsTokens.dark.layer02,
+    surfaceContainerHighest = AormsTokens.dark.rule,
+    surfaceBright = AormsTokens.dark.layer02, surfaceDim = AormsTokens.dark.background,
+    surfaceVariant = AormsTokens.dark.layer02, onSurfaceVariant = AormsTokens.dark.textSecondary,
+    outline = Color(0xFF8D8D8D), outlineVariant = AormsTokens.dark.rule,
+    inverseSurface = Color(0xFFF4F4F4), inverseOnSurface = AormsTokens.dark.textOnColor,
     inversePrimary = Color(0xFF0F62FE), surfaceTint = Color.Transparent,
     scrim = Color.Black,
 )
 
 private val AormsShapes = Shapes(
-    extraSmall = RoundedCornerShape(0.dp),
-    small = RoundedCornerShape(0.dp),
-    medium = RoundedCornerShape(0.dp),
-    large = RoundedCornerShape(0.dp),
-    extraLarge = RoundedCornerShape(0.dp),
+    extraSmall = RoundedCornerShape(AormsTokens.radiusSurface),
+    small = RoundedCornerShape(AormsTokens.radiusSurface),
+    medium = RoundedCornerShape(AormsTokens.radiusSurface),
+    large = RoundedCornerShape(AormsTokens.radiusSurface),
+    extraLarge = RoundedCornerShape(AormsTokens.radiusSurface),
 )
 
 @Composable
