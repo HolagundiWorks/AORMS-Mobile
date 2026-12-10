@@ -16,7 +16,7 @@ for activity only** (current destination, selection, progress), never decoration
 | Organisation-owned backend | AORMS Server |
 | Product family | AORMS Suite |
 
-Release Android ID: `com.holagundi.aorms.mobile`; debug builds add `.apidev`.
+Kotlin namespace: `com.holagundi.aorms.mobile`. The release Android application ID remains `com.holagundi.archiman` for upgrades; API Dev builds add `.apidev`.
 
 ## Platform implementation today
 
