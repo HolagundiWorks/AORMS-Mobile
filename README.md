@@ -3,6 +3,8 @@
 The Android app of the **AORMS Suite** (`HolagundiWorks/AORMS-Mobile`). It talks to **AORMS Server** (`apps/server` in
 `HolagundiWorks/AORMS-Hub`); suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`. Kotlin namespace `com.holagundi.aorms.mobile`. The release application ID remains `com.holagundi.archiman` for existing installations.
 
+See the [AORMS Suite naming standards](https://github.com/HolagundiWorks/AORMS-Hub/blob/main/docs/ecosystem/BRANDING-STANDARDS.md) for current product and service names.
+
 **AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for architects. Company records use the live company API. Older practice modules still use local records until migrated; existing records are preserved. Local backup/restore is removed.
 
 There is no React / web product app in this repository. The only JavaScript package is `portal-ui/`, which builds static Carbon assets for the optional local HTTPS Wi‑Fi portal.
