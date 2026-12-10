@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="nav_measurement_setup">Measurement setup</string>
-    <string name="app_name">MynaHub Mobile</string>
+    <string name="app_name">AORMS-Mobile</string>
     <string name="nav_group_site">Site</string>
     <string name="nav_group_fees">Fees</string>
     <string name="nav_home">Dashboard</string>
@@ -19,7 +19,7 @@
     <string name="demo_confirm_body">The practice on this phone is replaced by the fictional Studio Holagundi file. This is for testing.</string>
     <string name="demo_missing">The built-in company file is not in this build.</string>
     <string name="cancel">Cancel</string>
-    <string name="login_brand">MynaHub</string>
+    <string name="login_brand">AORMS-Mobile</string>
     <string name="login_company_title">Open a company file</string>
     <string name="login_company_body">Open a company file or create a new freelance practice, then enter the admin workspace.</string>
     <string name="login_role_title">Sign in</string>
@@ -135,7 +135,7 @@
     <string name="create_site_issue">Site issue</string>
     <string name="create_invoice">Invoice</string>
     <string name="close_create_menu">Close create menu</string>
-    <string name="widget_practice_title">MynaHub practice</string>
+    <string name="widget_practice_title">AORMS-Mobile practice</string>
     <string name="widget_practice_subtitle">KPIs and open tasks</string>
     <string name="widget_practice_description">Shows practice KPIs and open tasks from current projects.</string>
     <string name="widget_kpi_projects">Projects</string>
@@ -144,12 +144,12 @@
     <string name="widget_kpi_issues">Issues</string>
     <string name="widget_tasks_heading">Open tasks</string>
     <string name="widget_tasks_empty">No open tasks</string>
-    <string name="widget_tasks_error">Open MynaHub Mobile to refresh this widget.</string>
-    <string name="app_lock_title">Unlock MynaHub Mobile</string>
-    <string name="app_lock_body">Confirm your device screen lock to reopen the practice. MynaHub Mobile does not store a separate app password.</string>
+    <string name="widget_tasks_error">Open AORMS-Mobile to refresh this widget.</string>
+    <string name="app_lock_title">Unlock AORMS-Mobile</string>
+    <string name="app_lock_body">Confirm your device screen lock to reopen the practice. AORMS-Mobile does not store a separate app password.</string>
     <string name="app_lock_unlock">Unlock</string>
     <string name="app_lock_failed">Unlock cancelled. Confirm your device lock to continue.</string>
-    <string name="app_lock_set_device_lock">Set a screen lock on this phone to protect practice data when MynaHub Mobile is in the background.</string>
+    <string name="app_lock_set_device_lock">Set a screen lock on this phone to protect practice data when AORMS-Mobile is in the background.</string>
     <string name="practice_search">Search practice</string>
     <string name="practice_search_hint">Search projects, tasks, reviews and issues</string>
     <string name="close_search">Close search</string>
