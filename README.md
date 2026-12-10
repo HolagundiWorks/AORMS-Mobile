@@ -1,6 +1,8 @@
-# ArchiMan
+# AORMS-Mobile
 
-**ArchiMan** is a **native Android** app (Kotlin + Jetpack Compose) for freelance architects. The phone is the system of record: projects, clients, practice profile, tasks, drawings, site work, measurements, fees and encrypted backups stay on-device.
+> This branch predates the current main-branch architecture. See the [current implementation on main](https://github.com/HolagundiWorks/AORMS-Mobile/blob/main/docs/current-implementation.md) for supported behaviour.
+
+**AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for freelance architects. On this older review branch, the phone is the system of record: projects, clients, practice profile, tasks, drawings, site work, measurements, fees and encrypted backups stay on-device.
 
 There is no React / web product app in this repository. The only JavaScript package is `portal-ui/`, which builds static Carbon assets for the optional local HTTPS Wi‑Fi portal.
 
