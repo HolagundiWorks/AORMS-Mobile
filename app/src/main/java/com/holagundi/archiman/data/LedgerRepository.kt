@@ -122,7 +122,7 @@ class LedgerRepository @Inject constructor(private val db: ArchiManDatabase) {
         )
     }
 
-    /** Books a tax invoice when it is issued: receivable, fee income and GST output (MynaHub post_invoice). */
+    /** Books a tax invoice when it is issued: receivable, fee income and GST output (earlier desktop ledger `post_invoice`). */
     suspend fun postInvoice(invoice: InvoiceEntity, clientId: Long?, date: String): Long {
         val tax = invoice.taxJson.takeIf { it.isNotBlank() }?.let { JSONObject(it) }
         val base = tax?.optString("base")?.takeIf { it.isNotBlank() }?.let(::paise) ?: paise(invoice.amount)
@@ -168,7 +168,7 @@ class LedgerRepository @Inject constructor(private val db: ArchiManDatabase) {
     }
 
     /**
-     * Books a practice expense (MynaHub record_expense). A regular GST registration claims input credit;
+     * Books a practice expense (earlier desktop ledger `record_expense`). A regular GST registration claims input credit;
      * otherwise the GST is part of the cost. [paidVia] is "cash", "bank" or "payable" (booked to creditors).
      */
     suspend fun postExpense(date: String, description: String, expenseCode: String, amount: Long, gst: Long, tds: Long, paidVia: String): Long {
