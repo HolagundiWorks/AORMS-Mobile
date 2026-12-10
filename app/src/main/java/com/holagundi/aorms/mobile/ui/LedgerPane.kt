@@ -29,7 +29,7 @@ import com.holagundi.aorms.mobile.data.local.entity.LedgerJournalLineEntity
 import com.holagundi.aorms.mobile.domain.ChartOfAccounts
 import com.holagundi.aorms.mobile.domain.LedgerLine
 import com.holagundi.aorms.mobile.domain.LedgerRules
-import com.holagundi.aorms.mobile.ui.theme.ArchiField
+import com.holagundi.aorms.mobile.ui.theme.AormsField
 import com.holagundi.aorms.mobile.ui.theme.CarbonInlineNotification
 import com.holagundi.aorms.mobile.ui.theme.CarbonNoticeKind
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -170,7 +170,7 @@ fun LedgerPane(vm: LedgerViewModel = hiltViewModel()) {
         item {
             Text("Trial balance", style = MaterialTheme.typography.titleMedium)
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                ArchiField(vm.asOf, { vm.asOf = it }, "As at (YYYY-MM-DD)", Modifier.fillMaxWidth())
+                AormsField(vm.asOf, { vm.asOf = it }, "As at (YYYY-MM-DD)", Modifier.fillMaxWidth())
             }
             OutlinedButton(onClick = { vm.refresh() }) { Text("Show trial balance") }
         }
@@ -189,11 +189,11 @@ fun LedgerPane(vm: LedgerViewModel = hiltViewModel()) {
         }
         item {
             Text("Post a journal", style = MaterialTheme.typography.titleMedium)
-            ArchiField(date, { date = it }, "Date (YYYY-MM-DD)")
-            ArchiField(narration, { narration = it }, "Narration")
-            ArchiField(debitCode, { debitCode = it }, "Debit account code (for example 5300)")
-            ArchiField(creditCode, { creditCode = it }, "Credit account code (for example 1010)")
-            ArchiField(amount, { amount = it }, "Amount in rupees")
+            AormsField(date, { date = it }, "Date (YYYY-MM-DD)")
+            AormsField(narration, { narration = it }, "Narration")
+            AormsField(debitCode, { debitCode = it }, "Debit account code (for example 5300)")
+            AormsField(creditCode, { creditCode = it }, "Credit account code (for example 1010)")
+            AormsField(amount, { amount = it }, "Amount in rupees")
             Button(onClick = {
                 vm.post(date, narration, debitCode, creditCode, amount)
                 narration = ""; amount = ""
@@ -202,13 +202,13 @@ fun LedgerPane(vm: LedgerViewModel = hiltViewModel()) {
         item {
             Text("Record an expense", style = MaterialTheme.typography.titleMedium)
             Text("Paid from cash or bank, or left payable. GST is claimed only under a regular GST registration.", style = MaterialTheme.typography.bodySmall)
-            ArchiField(expDate, { expDate = it }, "Date (YYYY-MM-DD)")
-            ArchiField(expDescription, { expDescription = it }, "Description")
-            ArchiField(expAccount, { expAccount = it }, "Expense account code (for example 5300)")
-            ArchiField(expAmount, { expAmount = it }, "Amount in rupees (before GST)")
-            ArchiField(expGst, { expGst = it }, "GST in rupees (optional)")
-            ArchiField(expTds, { expTds = it }, "TDS deducted by you (optional)")
-            ArchiField(expPaidVia, { expPaidVia = it }, "Paid via: cash, bank or payable")
+            AormsField(expDate, { expDate = it }, "Date (YYYY-MM-DD)")
+            AormsField(expDescription, { expDescription = it }, "Description")
+            AormsField(expAccount, { expAccount = it }, "Expense account code (for example 5300)")
+            AormsField(expAmount, { expAmount = it }, "Amount in rupees (before GST)")
+            AormsField(expGst, { expGst = it }, "GST in rupees (optional)")
+            AormsField(expTds, { expTds = it }, "TDS deducted by you (optional)")
+            AormsField(expPaidVia, { expPaidVia = it }, "Paid via: cash, bank or payable")
             Button(onClick = {
                 vm.recordExpense(expDate, expDescription, expAccount, expAmount, expGst, expTds, expPaidVia)
                 expDescription = ""; expAmount = ""; expGst = ""; expTds = ""
@@ -217,14 +217,14 @@ fun LedgerPane(vm: LedgerViewModel = hiltViewModel()) {
         item {
             Text("Record income", style = MaterialTheme.typography.titleMedium)
             Text("Fee, rent or interest. GST output needs a regular registration. Inter-state income is charged IGST.", style = MaterialTheme.typography.bodySmall)
-            ArchiField(incDate, { incDate = it }, "Date (YYYY-MM-DD)")
-            ArchiField(incDescription, { incDescription = it }, "Description or payer")
-            ArchiField(incAccount, { incAccount = it }, "Income account code (for example 4000, 4200 or 4900)")
-            ArchiField(incAmount, { incAmount = it }, "Amount in rupees (before GST)")
-            ArchiField(incGst, { incGst = it }, "GST in rupees (optional)")
-            ArchiField(incInterState, { incInterState = it }, "Inter-state (yes or no)")
-            ArchiField(incTds, { incTds = it }, "TDS deducted by the payer (optional)")
-            ArchiField(incReceivedVia, { incReceivedVia = it }, "Received via: cash or bank")
+            AormsField(incDate, { incDate = it }, "Date (YYYY-MM-DD)")
+            AormsField(incDescription, { incDescription = it }, "Description or payer")
+            AormsField(incAccount, { incAccount = it }, "Income account code (for example 4000, 4200 or 4900)")
+            AormsField(incAmount, { incAmount = it }, "Amount in rupees (before GST)")
+            AormsField(incGst, { incGst = it }, "GST in rupees (optional)")
+            AormsField(incInterState, { incInterState = it }, "Inter-state (yes or no)")
+            AormsField(incTds, { incTds = it }, "TDS deducted by the payer (optional)")
+            AormsField(incReceivedVia, { incReceivedVia = it }, "Received via: cash or bank")
             Button(onClick = {
                 vm.recordIncome(incDate, incDescription, incAccount, incAmount, incGst, incInterState.trim().equals("yes", true), incTds, incReceivedVia)
                 incDescription = ""; incAmount = ""; incGst = ""; incTds = ""
@@ -243,7 +243,7 @@ fun LedgerPane(vm: LedgerViewModel = hiltViewModel()) {
                         Text("  account ${line.accountId}  Dr ${LedgerRules.formatPaise(line.debitPaise)}  Cr ${LedgerRules.formatPaise(line.creditPaise)}")
                     }
                     if (journal.sourceType in setOf("manual", "expense", "income")) {
-                        ArchiField(reason, { reason = it }, "Reason for reversal")
+                        AormsField(reason, { reason = it }, "Reason for reversal")
                         Button(onClick = { vm.reverse(journal, reason) }, enabled = reason.isNotBlank()) { Text("Reverse this journal") }
                     }
                 }
