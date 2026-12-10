@@ -1,0 +1,27 @@
+{
+  "service": "myna-api",
+  "product": "aorms-server",
+  "apiVersion": 1,
+  "minimumVersionCode": 8,
+  "authBasePath": "/api/auth",
+  "capabilities": [
+    "identity",
+    "invitations",
+    "sessions",
+    "two-factor",
+    "projects.read",
+    "projects.edit",
+    "projects.live",
+    "projects.create",
+    "projects.delete",
+    "tasks.live",
+    "tasks.edit",
+    "clients.live",
+    "clients.edit",
+    "tasks.actions",
+    "sites.live",
+    "sites.edit",
+    "files.live",
+    "files.upload"
+  ]
+}

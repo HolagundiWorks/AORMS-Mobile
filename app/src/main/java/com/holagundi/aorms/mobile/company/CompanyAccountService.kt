@@ -1,0 +1,32 @@
+package com.holagundi.aorms.mobile.company
+
+import android.content.Context
+import com.holagundi.aorms.mobile.BuildConfig
+import com.holagundi.aorms.mobile.sync.KeystoreBox
+import com.holagundi.aorms.mobile.sync.KeyValues
+import com.holagundi.aorms.mobile.sync.UrlConnectionTransport
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/** Credential-only storage and separate cancellable live reads. No company endpoint is compiled in. */
+@Singleton
+class CompanyAccountService @Inject constructor(@ApplicationContext context: Context) {
+    val account = CompanyAccount(
+        CompanyAccountStore(CompanyAccountPreferences(context), KeystoreBox(com.holagundi.aorms.mobile.compat.LegacyIds.KEYSTORE_COMPANY_SESSION)),
+        CompanyApiClient(UrlConnectionTransport(allowDevelopmentLoopback = BuildConfig.DEBUG,maxResponseBytes=8*1024*1024), BuildConfig.DEBUG, BuildConfig.VERSION_CODE),
+        CompanyApiClient(UrlConnectionTransport(allowDevelopmentLoopback = BuildConfig.DEBUG,maxResponseBytes=8*1024*1024), BuildConfig.DEBUG, BuildConfig.VERSION_CODE),
+    )
+}
+
+/** Auth success is reported only after the sealed token is durably saved; calls run on Dispatchers.IO. */
+private class CompanyAccountPreferences(context: Context) : KeyValues {
+    private val prefs = context.getSharedPreferences("company_api_account", Context.MODE_PRIVATE)
+    override fun get(key: String): String? = prefs.getString(key, null)
+    override fun put(key: String, value: String) {
+        if (!prefs.edit().putString(key, value).commit()) throw java.io.IOException("Could not save the company account.")
+    }
+    override fun remove(key: String) {
+        if (!prefs.edit().remove(key).commit()) throw java.io.IOException("Could not clear the company account.")
+    }
+}

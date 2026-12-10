@@ -1,10 +1,23 @@
 # AORMS-Mobile
 
-> This branch predates the current main-branch architecture. See the [current implementation on main](https://github.com/HolagundiWorks/AORMS-Mobile/blob/main/docs/current-implementation.md) for supported behaviour.
+The Android app of the **AORMS Suite** (`HolagundiWorks/AORMS-Mobile`). It talks to **AORMS Server** (`apps/server` in
+`HolagundiWorks/AORMS-Hub`); suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`. Kotlin namespace `com.holagundi.aorms.mobile`. The release application ID remains `com.holagundi.archiman` for existing installations.
 
-**AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for freelance architects. On this older review branch, the phone is the system of record: projects, clients, practice profile, tasks, drawings, site work, measurements, fees and encrypted backups stay on-device.
+See the [AORMS Suite naming standards](https://github.com/HolagundiWorks/AORMS-Hub/blob/main/docs/ecosystem/BRANDING-STANDARDS.md) for current product and service names.
+
+**AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for architects. Company records use the live company API. Older practice modules still use local records until migrated; existing records are preserved. Local backup/restore is removed.
 
 There is no React / web product app in this repository. The only JavaScript package is `portal-ui/`, which builds static Carbon assets for the optional local HTTPS Wi‑Fi portal.
+
+AORMS-Mobile's **Practice > Live company sync** connects to the company API (AORMS Server),
+with sign-in/invitations, MFA, permissions, live project pages and selected-project tasks. Authorized
+edits save online with version-conflict review. Company snapshots and drafts
+are not stored on the phone; only the encrypted login credential is retained.
+Local backup/restore and the legacy manual-sync entry point are removed.
+See [live company sync](docs/live-company-sync.md). Older practice modules remain
+separate local records until their API migration; existing records are preserved.
+Debug builds install separately as `com.holagundi.archiman.apidev` (API Dev);
+the release application ID is `com.holagundi.archiman`.
 
 ## Stack
 
@@ -13,13 +26,13 @@ There is no React / web product app in this repository. The only JavaScript pack
 | Language | Kotlin 17 |
 | UI | Jetpack Compose, Material 3, IBM Carbon colours / IBM Plex Sans / Carbon icons |
 | Architecture | Hilt, Coroutines, Navigation Compose |
-| Storage | Room (schema 32), offline-first |
+| Storage | Company API data in memory only; Room schema 32 for separate legacy practice records |
 | Portal assets | Bundled Carbon web components under `app/src/main/assets/carbon/` (built from `portal-ui/`) |
-| Application ID | `com.holagundi.archiman` |
+| Application ID | `com.holagundi.archiman` (kept for upgrades) |
 | SDK | minSdk 26, targetSdk / compileSdk 35 |
 | Version | 1.2.0 (versionCode 8) |
 
-Primary code lives in `app/src/main/java/com/holagundi/archiman/` (`ui/`, `data/`, `domain/`, `portal/`).
+Primary code lives in `app/src/main/java/com/holagundi/aorms/mobile/` (`ui/`, `data/`, `domain/`, `portal/`).
 
 ## Run
 
@@ -34,7 +47,7 @@ Or open the `app` module in Android Studio and run on a device or emulator.
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.holagundi.archiman/.MainActivity
+adb shell am start -n com.holagundi.archiman.apidev/com.holagundi.aorms.mobile.MainActivity
 ```
 
 ## Product surface
@@ -43,7 +56,11 @@ adb shell am start -n com.holagundi.archiman/.MainActivity
 
 - **Dashboard** — practice at a glance, KPIs, fees overview, project mix, needs attention, recent projects; floating search and create actions
 - **Projects** — portfolio list and filters
-- **Practice** — profile, clients, invoices, finance, backup/restore, Wi‑Fi portal, demo company, appearance (System / Light / Dark)
+- **Practice** — profile, clients, invoices, finance, live company sync, Wi‑Fi portal, demo company, appearance (System / Light / Dark)
+
+**Books and ledger**
+
+The Books screen shows local practice journals and trial balances. New local invoice and receipt postings stay on-device. No historical ledger entries are inferred for invoices issued before posting was enabled; reconcile those separately. This does not change live company sync or restore retired backup functions.
 
 **Inside a project**
 
@@ -67,13 +84,18 @@ HTTPS-only desktop workspace on the local network for letterhead, catalogues, es
 | **Coordination** | RFIs, submittals, site instructions |
 | **Drawings** | Register, revisions, transmittals |
 | **Fees** | Proposals, contracts, client invoices, receipts, GST/TDS-aware balances |
-| **Backup** | Password-encrypted `.archimanbackup` (AES-256-GCM); restore with preview and pre-restore recovery |
+| **Company sync** | Live API projects/tasks, online project creation/edits/confirmed deletion, task edits and conflict review; no offline company cache or local backup |
 
-## Backup and recovery
+## Live company data
 
-**Practice → Backup and restore → Save backup** (also available from the company opening screen). Keep a copy off the phone.
+See [current implementation](docs/current-implementation.md) and [branding](docs/BRANDING.md)
+for the implemented scope, compatibility identifiers and platform styling.
 
-New backups are password-encrypted containers (AES-256-GCM, PBKDF2-HMAC-SHA256, 600,000 iterations) holding tables, readable attachments, schema identity and SHA-256 checks. Use a unique password of at least 12 characters — there is no recovery. Older unencrypted ZIP backups still restore. Schema-31 restores directly; known 28–30 backups upgrade. This format is separate from the demo `.archimandb.json` package.
+**Practice → Live company sync** requires an active API connection. The screen
+updates automatically and clears company records when the connection is lost.
+
+Backup creation/restoration is removed from the welcome screen, Practice menu
+and Wi-Fi portal. Existing practice data and previously created files are preserved.
 
 ## Validation
 
@@ -81,9 +103,9 @@ New backups are password-encrypted containers (AES-256-GCM, PBKDF2-HMAC-SHA256, 
 gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell am instrument -w com.holagundi.archiman.test/com.holagundi.archiman.BackupDeviceChecks
-adb shell am instrument -w -e suite screenWalk com.holagundi.archiman.test/com.holagundi.archiman.BackupDeviceChecks
-adb shell am instrument -w -e suite inputPrompts com.holagundi.archiman.test/com.holagundi.archiman.BackupDeviceChecks
+adb shell am instrument -w -e suite companyApi com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite screenWalk com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite inputPrompts com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
 ```
 
 Device checks (`BackupDeviceChecks`) use an isolated database and do not restore over the user’s practice. Pass `-e suite screenWalk` to drive every practice and project destination in the installed UI, or `-e suite inputPrompts` to validate every create/edit prompt (demo company recommended).
@@ -99,19 +121,15 @@ npm test --prefix portal-ui
 ## Security notes
 
 - Portal is HTTPS-only (TLS 1.2/1.3). Match the browser certificate fingerprint with **Practice → Wi‑Fi portal** before trusting it.
-- **Protect document files** can wrap PDF/Excel/CSV as `.archimansecure` containers.
-- Production signing uses ignored `.signing/release.properties` or `ARCHIMAN_STOREFILE` / `ARCHIMAN_STOREPASSWORD` / `ARCHIMAN_KEYALIAS` / `ARCHIMAN_KEYPASSWORD`. See `scripts/New-ReleaseSigning.ps1`. Never commit signing material.
+- **Protect document files** can wrap PDF/Excel/CSV as `.aormssecure` containers.
+- Production signing uses ignored `.signing/release.properties` or `AORMS_MOBILE_STOREFILE` / `AORMS_MOBILE_STOREPASSWORD` / `AORMS_MOBILE_KEYALIAS` / `AORMS_MOBILE_KEYPASSWORD`. See `scripts/New-ReleaseSigning.ps1`. Never commit signing material.
 
 ## Docs
 
 - [Carbon colour system](docs/ux/carbon-colour-system.md)
-- [Carbon components](docs/ux/carbon-components.md)
-- [UX principles audit](docs/ux/ux-principles-audit-2026-11-06.md)
-- [UX remediation](docs/ux/ux-remediation-2026-11-06.md)
 - [Measurement capture 1.2.0](docs/ux/measurement-capture-1.2.0.md)
 - [Project schedules & letterhead](docs/ux/project-schedules-letterhead-and-measurements.md)
 - [Security file format](docs/security-file-format.md)
-- [Production readiness](docs/qa/production-readiness-2026-11-06.md)
 
 ## License
 

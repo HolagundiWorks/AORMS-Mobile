@@ -87,8 +87,8 @@ function enhanceModernShell(){
 function enhanceShell() {
  if(window.document.querySelector('.cds--header')){enhanceModernShell();return;}
  const main=window.document.querySelector('main');if(!main)return;
- const header=window.document.createElement('header');header.className='carbon-shell';header.setAttribute('aria-label','ArchiMan');
- const brand=window.document.createElement('a');brand.href='/workspace?section=dashboard';brand.append(icon(dashboard),window.document.createTextNode('ArchiMan'));
+ const header=window.document.createElement('header');header.className='carbon-shell';header.setAttribute('aria-label','AORMS-Mobile');
+ const brand=window.document.createElement('a');brand.href='/workspace?section=dashboard';brand.append(icon(dashboard),window.document.createTextNode('AORMS-Mobile'));
  const section=window.document.createElement('span');section.className='carbon-shell-section';section.textContent='Architecture practice';header.append(brand,section);const skip=window.document.querySelector('a[href="#content"]');if(skip){skip.classList.add('carbon-skip');skip.after(header);}else window.document.body.prepend(header);
  const heading=main.querySelector('h1');if(heading){const crumbs=window.document.createElement('cds-breadcrumb');crumbs.setAttribute('aria-label','Breadcrumb');
   const item=window.document.createElement('cds-breadcrumb-item');const link=window.document.createElement('cds-breadcrumb-link');link.href='/workspace?section=dashboard';link.textContent='Practice';item.append(link);

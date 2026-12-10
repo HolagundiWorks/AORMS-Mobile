@@ -16,7 +16,7 @@ deadline = time.monotonic() + args.minutes * 60
 results = []
 while time.monotonic() < deadline:
     started = time.monotonic()
-    result = subprocess.run([args.adb, "shell", "am", "instrument", "-w", "com.holagundi.archiman.test/com.holagundi.archiman.BackupDeviceChecks"], capture_output=True, text=True, timeout=600)
+    result = subprocess.run([args.adb, "shell", "am", "instrument", "-w", "com.holagundi.aorms.mobile.test/com.holagundi.aorms.mobile.BackupDeviceChecks"], capture_output=True, text=True, timeout=600)
     passed = result.returncode == 0 and "10,000-row audit checks passed using isolated data" in result.stdout and "failed:" not in result.stdout.lower()
     (directory / f"cycle-{len(results) + 1}.txt").write_text(result.stdout + result.stderr)
     results.append({"cycle": len(results) + 1, "seconds": round(time.monotonic() - started, 2), "passed": passed})
