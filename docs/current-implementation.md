@@ -1,7 +1,6 @@
 # AORMS-Mobile: current implementation
 
-Updated 2026-12-01. Product name: AORMS-Mobile; repository `AORMS-Mobile`. The release ID is com.holagundi.aorms.mobile and API Dev installs
-as com.holagundi.aorms.mobile.apidev.
+Updated 2026-12-01. Product name: AORMS-Mobile; repository `AORMS-Mobile`. The Kotlin namespace is `com.holagundi.aorms.mobile`. The release application ID remains `com.holagundi.archiman` for in-place upgrades, and API Dev installs as `com.holagundi.archiman.apidev`.
 
 ## Implemented company API flow
 
