@@ -1,7 +1,7 @@
 # AORMS-Mobile
 
 The Android app of the **AORMS Suite** (`HolagundiWorks/AORMS-Mobile`). It talks to **AORMS Server** (`apps/server` in
-`HolagundiWorks/AORMS-Hub`); suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`. Application ID `com.holagundi.aorms.mobile`.
+`HolagundiWorks/AORMS-Hub`); suite plan: `HolagundiWorks/AORMS-Hub`, `docs/README.md`. Kotlin namespace `com.holagundi.aorms.mobile`. The release application ID remains `com.holagundi.archiman` for existing installations.
 
 **AORMS-Mobile** is a **native Android** app (Kotlin + Jetpack Compose) for architects. Company records use the live company API. Older practice modules still use local records until migrated; existing records are preserved. Local backup/restore is removed.
 
@@ -14,8 +14,8 @@ are not stored on the phone; only the encrypted login credential is retained.
 Local backup/restore and the legacy manual-sync entry point are removed.
 See [live company sync](docs/live-company-sync.md). Older practice modules remain
 separate local records until their API migration; existing records are preserved.
-Debug builds install separately as `com.holagundi.aorms.mobile.apidev` (API Dev);
-the release application ID is `com.holagundi.aorms.mobile`.
+Debug builds install separately as `com.holagundi.archiman.apidev` (API Dev);
+the release application ID is `com.holagundi.archiman`.
 
 ## Stack
 
@@ -26,7 +26,7 @@ the release application ID is `com.holagundi.aorms.mobile`.
 | Architecture | Hilt, Coroutines, Navigation Compose |
 | Storage | Company API data in memory only; Room schema 32 for separate legacy practice records |
 | Portal assets | Bundled Carbon web components under `app/src/main/assets/carbon/` (built from `portal-ui/`) |
-| Application ID | `com.holagundi.aorms.mobile` |
+| Application ID | `com.holagundi.archiman` (kept for upgrades) |
 | SDK | minSdk 26, targetSdk / compileSdk 35 |
 | Version | 1.2.0 (versionCode 8) |
 
@@ -45,7 +45,7 @@ Or open the `app` module in Android Studio and run on a device or emulator.
 
 ```sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.holagundi.aorms.mobile.apidev/com.holagundi.aorms.mobile.MainActivity
+adb shell am start -n com.holagundi.archiman.apidev/com.holagundi.aorms.mobile.MainActivity
 ```
 
 ## Product surface
@@ -97,9 +97,9 @@ and Wi-Fi portal. Existing practice data and previously created files are preser
 gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell am instrument -w -e suite companyApi com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
-adb shell am instrument -w -e suite screenWalk com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
-adb shell am instrument -w -e suite inputPrompts com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite companyApi com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite screenWalk com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite inputPrompts com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
 ```
 
 Device checks (`BackupDeviceChecks`) use an isolated database and do not restore over the user’s practice. Pass `-e suite screenWalk` to drive every practice and project destination in the installed UI, or `-e suite inputPrompts` to validate every create/edit prompt (demo company recommended).
