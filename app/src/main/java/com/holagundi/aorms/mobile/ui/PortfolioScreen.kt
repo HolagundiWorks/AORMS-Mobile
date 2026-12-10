@@ -83,6 +83,7 @@ private enum class PracticeRegistry(val labelRes: Int, val icon: ImageVector, va
     CLIENTS(R.string.nav_clients, CarbonIcons.People, "Client contacts and project relationships", "Your practice"),
     INVOICES(R.string.nav_invoices, CarbonIcons.ReceiptLong, "Client invoices across all projects", "Finance"),
     FINANCE(R.string.finance_title, CarbonIcons.ReceiptLong, "GST settings, bank imports and TDS reconciliation", "Finance"),
+    BOOKS(R.string.books_title, CarbonIcons.MenuBook, "Trial balance, journals and manual entries", "Finance"),
     // Retained only to read navigation state saved by older versions; excluded from the menu.
     BACKUP(R.string.backup_title, CarbonIcons.Backup, "", "Data and access"),
     CLOUD(R.string.cloud_sync_title, CarbonIcons.Wifi, "Live company projects and account connection", "Data and access"),
@@ -531,6 +532,7 @@ private fun PracticeRegistries(
                 PracticeRegistry.CLIENTS -> ClientsPane(viewModel)
                 PracticeRegistry.INVOICES -> AccountsPane(viewModel, projects, onOpenRecord, onCreateInvoice)
                 PracticeRegistry.FINANCE -> FinancePane()
+                PracticeRegistry.BOOKS -> LedgerPane()
                 PracticeRegistry.DEMO -> DemoPane(demoCatalog, demoNotice, openingDemo, onOpenDemo)
                 PracticeRegistry.CLOUD -> CloudSyncPane()
                 PracticeRegistry.BACKUP -> Column {

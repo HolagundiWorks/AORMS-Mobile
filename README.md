@@ -58,6 +58,10 @@ adb shell am start -n com.holagundi.archiman.apidev/com.holagundi.aorms.mobile.M
 - **Projects** — portfolio list and filters
 - **Practice** — profile, clients, invoices, finance, live company sync, Wi‑Fi portal, demo company, appearance (System / Light / Dark)
 
+**Books and ledger**
+
+The Books screen shows local practice journals and trial balances. New local invoice and receipt postings stay on-device. No historical ledger entries are inferred for invoices issued before posting was enabled; reconcile those separately. This does not change live company sync or restore retired backup functions.
+
 **Inside a project**
 
 Overview, brief, tasks (movable Kanban tiles), documents / drawings / letters, site visits & issues, coordination, Siteman, measurements (record + Measurement Book), fees (proposal, contract, invoices, running bill), levels & setup.
