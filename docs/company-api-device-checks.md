@@ -1,14 +1,14 @@
 # Company API device checks
 
 Use only the fictional demo company and the isolated API Dev package
-com.holagundi.aorms.mobile.apidev. Credentials come from the private app file
+com.holagundi.archiman.apidev. Credentials come from the private app file
 files/company-api-device-test.json, never command arguments or logs. The runner
 deletes that input before network calls.
 
 Run:
 
 ```sh
-adb shell am instrument -w -e suite companyApi com.holagundi.aorms.mobile.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
+adb shell am instrument -w -e suite companyApi com.holagundi.archiman.apidev.test/com.holagundi.aorms.mobile.BackupDeviceChecks
 ```
 
 The fixture supplies apiUrl, email and password. The default account check uses
@@ -46,7 +46,7 @@ Success requires companyApi=passed and INSTRUMENTATION_CODE: -1. Failures print
 only the stage. Open the exact API Dev activity for visual checks:
 
 ```sh
-adb shell am start -n com.holagundi.aorms.mobile.apidev/com.holagundi.aorms.mobile.MainActivity
+adb shell am start -n com.holagundi.archiman.apidev/com.holagundi.aorms.mobile.MainActivity
 ```
 
 Live changes, restoration, assignment changes and revoked access passed on the
